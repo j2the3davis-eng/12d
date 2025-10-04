@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض المشاريع الجميل</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin:0; padding:0; background:#f4f4f4; color:#333; }
+        header { background:#ff6f61; color:white; text-align:center; padding:30px 20px; }
+        nav { margin:15px 0; text-align:center; }
+        nav a { margin: 0 15px; text-decoration:none; color:#ff6f61; font-weight:bold; }
+        .projects { display:flex; flex-wrap:wrap; justify-content:center; margin:20px; }
+        .project-card { background:white; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,0.2); margin:15px; width:300px; padding:15px; text-align:center; transition: transform 0.3s; }
+        .project-card:hover { transform: scale(1.05); }
+        .project-card img { width:100%; height:180px; object-fit:cover; border-radius:10px; }
+        .project-card h3 { margin:10px 0; color:#ff6f61; }
+        .project-card p { font-size:14px; color:#666; }
+        .project-card button { margin-top:10px; padding:10px 20px; background:#ff6f61; color:white; border:none; border-radius:5px; cursor:pointer; }
+        .project-card button:hover { background:#e55b50; }
+        footer { text-align:center; padding:20px; background:#333; color:white; margin-top:30px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>معرض المشاريع الجميل</h1>
+    <nav>
+        <a href="#projects">المشاريع</a>
+        <a href="#contact">تواصل معي</a>
+    </nav>
+</header>
+
+<section id="projects" class="projects">
+    <!-- سيتم عرض المشاريع هنا ديناميكيًا -->
+</section>
+
+<section id="contact" style="max-width:500px;margin:20px auto;background:white;padding:20px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.2);">
+    <h2 style="color:#ff6f61;">تواصل معي</h2>
+    <form action="https://formspree.io/f/mlezvklq" method="POST">
+        <input type="text" name="name" placeholder="اسمك" required style="width:100%;padding:10px;margin:10px 0;border-radius:5px;border:1px solid #ccc;">
+        <input type="email" name="email" placeholder="البريد الإلكتروني" required style="width:100%;padding:10px;margin:10px 0;border-radius:5px;border:1px solid #ccc;">
+        <textarea name="message" placeholder="رسالتك" rows="5" required style="width:100%;padding:10px;margin:10px 0;border-radius:5px;border:1px solid #ccc;"></textarea>
+        <button type="submit" style="background:#ff6f61;color:white;padding:10px 20px;border:none;border-radius:5px;cursor:pointer;">إرسال</button>
+    </form>
+</section>
+
+<footer>
+    جميع الحقوق محفوظة &copy; 2025
+</footer>
+
+<script>
+// بيانات المشاريع المبدئية
+const projects = [
+    { title:"برنامج 1", description:"وصف البرنامج الأول.", image:"https://via.placeholder.com/300x180", link:"#"},
+    { title:"برنامج 2", description:"وصف البرنامج الثاني.", image:"https://via.placeholder.com/300x180", link:"#"},
+    { title:"برنامج 3", description:"وصف البرنامج الثالث.", image:"https://via.placeholder.com/300x180", link:"#"}
+];
+
+const projectsContainer = document.querySelector('.projects');
+
+function displayProjects() {
+    projectsContainer.innerHTML = '';
+    projects.forEach(proj => {
+        const card = document.createElement('div');
+        card.className = 'project-card';
+        card.innerHTML = `
+            <img src="${proj.image}" alt="${proj.title}">
+            <h3>${proj.title}</h3>
+            <p>${proj.description}</p>
+            <button onclick="window.open('${proj.link}','_blank')">عرض / تحميل</button>
+        `;
+        projectsContainer.appendChild(card);
+    });
+}
+
+displayProjects();
+</script>
+
+</body>
+</html>
+
